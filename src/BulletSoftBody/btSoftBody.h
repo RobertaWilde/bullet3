@@ -42,6 +42,7 @@ static unsigned long seed = 243703;
 class btBroadphaseInterface;
 class btDispatcher;
 class btSoftBodySolver;
+class btClothStabilitySolver;
 
 /* btSoftBodyWorldInfo	*/
 struct btSoftBodyWorldInfo
@@ -78,6 +79,9 @@ public:
 
 	// The solver object that handles this soft body
 	btSoftBodySolver* m_softBodySolver;
+
+	// Grouped and order-shuffled cloth constraint stability diagnostics
+	btClothStabilitySolver* m_clothStabilitySolver;
 
 	//
 	// Enumerations
@@ -740,6 +744,7 @@ public:
 		tPSolverArray m_dsequence;  // Drift solvers sequence
 		btScalar drag;              // deformable air drag
 		btScalar m_maxStress;       // Maximum principle first Piola stress
+		bool m_useClothStabilitySolver;
 	};
 	/* SolverState	*/
 	struct SolverState
@@ -1150,6 +1155,26 @@ public:
 	btSoftBodySolver* getSoftBodySolver() const
 	{
 		return m_softBodySolver;
+	}
+
+	btClothStabilitySolver* getClothStabilitySolver()
+	{
+		return m_clothStabilitySolver;
+	}
+
+	const btClothStabilitySolver* getClothStabilitySolver() const
+	{
+		return m_clothStabilitySolver;
+	}
+
+	void setClothStabilitySolverEnabled(bool enabled)
+	{
+		m_cfg.m_useClothStabilitySolver = enabled;
+	}
+
+	bool isClothStabilitySolverEnabled() const
+	{
+		return m_cfg.m_useClothStabilitySolver;
 	}
 
 	//

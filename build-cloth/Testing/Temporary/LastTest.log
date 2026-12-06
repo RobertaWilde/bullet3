@@ -1,0 +1,43 @@
+Start testing: Dec 07 03:50 CST
+----------------------------------------------------------
+8/8 Testing: Test_btClothStability_PASS
+8/8 Test: Test_btClothStability_PASS
+Command: "/home/dev/feedback/uid72112/build-cloth/test/BulletSoftBody/Test_btClothStability"
+Directory: /home/dev/feedback/uid72112/build-cloth/test/BulletSoftBody
+"Test_btClothStability_PASS" start time: Dec 07 03:50 CST
+Output:
+----------------------------------------------------------
+[==========] Running 8 tests from 1 test case.
+[----------] Global test environment set-up.
+[----------] 8 tests from ClothStability
+[ RUN      ] ClothStability.TableContainsParticleConstraintGroupAndResidual
+[       OK ] ClothStability.TableContainsParticleConstraintGroupAndResidual (0 ms)
+[ RUN      ] ClothStability.CyclicConstraintRingIsColoredAndConverges
+[       OK ] ClothStability.CyclicConstraintRingIsColoredAndConverges (0 ms)
+[ RUN      ] ClothStability.FixedParticleIsNotMovedAndIsMarked
+[       OK ] ClothStability.FixedParticleIsNotMovedAndIsMarked (0 ms)
+[ RUN      ] ClothStability.OverlongConstraintRemainsStableAndReducesResidual
+[       OK ] ClothStability.OverlongConstraintRemainsStableAndReducesResidual (0 ms)
+[ RUN      ] ClothStability.SuddenWindChangeIsRecordedAndSolverStaysFinite
+[       OK ] ClothStability.SuddenWindChangeIsRecordedAndSolverStaysFinite (0 ms)
+[ RUN      ] ClothStability.SuddenWindBeforeFirstStepIsRecorded
+[       OK ] ClothStability.SuddenWindBeforeFirstStepIsRecorded (0 ms)
+[ RUN      ] ClothStability.BtSoftBodySolveConstraintsUsesDiagnosticSolver
+[       OK ] ClothStability.BtSoftBodySolveConstraintsUsesDiagnosticSolver (0 ms)
+[ RUN      ] ClothStability.TenThousandParticlesTenIterationsUnderEightMilliseconds
+[ClothStability] 10000 particles / 29601 links / 10 iterations best=5.1951 ms
+[       OK ] ClothStability.TenThousandParticlesTenIterationsUnderEightMilliseconds (35 ms)
+[----------] 8 tests from ClothStability (35 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test case ran. (35 ms total)
+[  PASSED  ] 8 tests.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"Test_btClothStability_PASS" end time: Dec 07 03:50 CST
+"Test_btClothStability_PASS" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 07 03:50 CST

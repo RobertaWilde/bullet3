@@ -15,6 +15,7 @@ subject to the following restrictions:
 ///btSoftBody implementation by Nathanael Presson
 
 #include "btSoftBodyInternals.h"
+#include "btClothStabilitySolver.h"
 #include "BulletSoftBody/btSoftBodySolvers.h"
 #include "btSoftBodyData.h"
 #include "LinearMath/btSerializer.h"
@@ -128,7 +129,7 @@ static inline btDbvtNode* buildTreeBottomUp(btAlignedObjectArray<btDbvtNode*>& l
 
 //
 btSoftBody::btSoftBody(btSoftBodyWorldInfo* worldInfo, int node_count, const btVector3* x, const btScalar* m)
-	: m_softBodySolver(0), m_worldInfo(worldInfo)
+	: m_softBodySolver(0), m_clothStabilitySolver(0), m_worldInfo(worldInfo)
 {
 	/* Init		*/
 	initDefaults();
@@ -162,13 +163,16 @@ btSoftBody::btSoftBody(btSoftBodyWorldInfo* worldInfo, int node_count, const btV
 }
 
 btSoftBody::btSoftBody(btSoftBodyWorldInfo* worldInfo)
-	: m_worldInfo(worldInfo)
+	: m_clothStabilitySolver(0), m_worldInfo(worldInfo)
 {
 	initDefaults();
 }
 
 void btSoftBody::initDefaults()
 {
+	if (!m_clothStabilitySolver)
+		m_clothStabilitySolver = new btClothStabilitySolver();
+	m_cfg.m_useClothStabilitySolver = true;
 	m_internalType = CO_SOFT_BODY;
 	m_cfg.aeromodel = eAeroModel::V_Point;
 	m_cfg.kVCF = 1;
@@ -250,6 +254,7 @@ btSoftBody::~btSoftBody()
 		btAlignedFree(m_joints[i]);
 	if (m_fdbvnt)
 		delete m_fdbvnt;
+	delete m_clothStabilitySolver;
 }
 
 //
@@ -2254,6 +2259,8 @@ void btSoftBody::solveConstraints()
 	/* Solve positions		*/
 	if (m_cfg.piterations > 0)
 	{
+		if (m_cfg.m_useClothStabilitySolver && m_clothStabilitySolver)
+			m_clothStabilitySolver->beginStep(*this);
 		for (int isolve = 0; isolve < m_cfg.piterations; ++isolve)
 		{
 			const btScalar ti = isolve / (btScalar)m_cfg.piterations;
@@ -2269,6 +2276,8 @@ void btSoftBody::solveConstraints()
 			n.m_v = (n.m_x - n.m_q) * vc;
 			n.m_f = btVector3(0, 0, 0);
 		}
+		if (m_cfg.m_useClothStabilitySolver && m_clothStabilitySolver)
+			m_clothStabilitySolver->finalizeStep(*this);
 	}
 	/* Solve drift			*/
 	if (m_cfg.diterations > 0)
@@ -4004,6 +4013,11 @@ void btSoftBody::PSolve_SContacts(btSoftBody* psb, btScalar, btScalar ti)
 void btSoftBody::PSolve_Links(btSoftBody* psb, btScalar kst, btScalar ti)
 {
 	BT_PROFILE("PSolve_Links");
+	if (psb->m_cfg.m_useClothStabilitySolver && psb->m_clothStabilitySolver)
+	{
+		psb->m_clothStabilitySolver->solveIteration(*psb, kst);
+		return;
+	}
 	for (int i = 0, ni = psb->m_links.size(); i < ni; ++i)
 	{
 		Link& l = psb->m_links[i];
