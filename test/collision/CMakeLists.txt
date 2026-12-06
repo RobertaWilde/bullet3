@@ -20,6 +20,9 @@ ENDIF()
 
 	ADD_EXECUTABLE(Test_Collision
 		main.cpp
+		CollisionFilterSelfCheckTest.cpp
+		../../src/BulletCollision/BroadphaseCollision/btCollisionFilterSelfCheck.cpp
+		../../src/BulletCollision/BroadphaseCollision/btCollisionFilterSelfCheck.h
 		../../src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver.cpp
 		../../src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver.h
 		../../src/BulletCollision/CollisionShapes/btSphereShape.cpp

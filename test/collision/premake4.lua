@@ -26,6 +26,8 @@
 	files {
 		"**.cpp",
 		"**.h",
+		"../../src/BulletCollision/BroadphaseCollision/btCollisionFilterSelfCheck.cpp",
+		"../../src/BulletCollision/BroadphaseCollision/btCollisionFilterSelfCheck.h",
 		"../../src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver.cpp",
 		"../../src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver.h",
 
