@@ -36,6 +36,20 @@ ENDIF()
 
 ADD_TEST(Test_Collision_PASS Test_Collision)
 
+	ADD_EXECUTABLE(Test_RayLayerPenetration
+		RayLayerPenetrationTest.cpp
+	)
+
+	# Order matters for static archives: BulletCollision references LinearMath
+	# symbols, so LinearMath must appear after BulletCollision on the link line.
+	TARGET_LINK_LIBRARIES(Test_RayLayerPenetration BulletCollision LinearMath gtest)
+
+	IF (NOT WIN32)
+		TARGET_LINK_LIBRARIES(Test_RayLayerPenetration ${CMAKE_THREAD_LIBS_INIT})
+	ENDIF()
+
+	ADD_TEST(RayLayerPenetration_PASS Test_RayLayerPenetration)
+
 IF (INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
 			SET_TARGET_PROPERTIES(Test_Collision PROPERTIES  DEBUG_POSTFIX "_Debug")
 			SET_TARGET_PROPERTIES(Test_Collision PROPERTIES  MINSIZEREL_POSTFIX "_MinsizeRel")

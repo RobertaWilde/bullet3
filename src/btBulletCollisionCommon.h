@@ -21,6 +21,7 @@ subject to the following restrictions:
 ///Bullet's btCollisionWorld and btCollisionObject definitions
 #include "BulletCollision/CollisionDispatch/btCollisionWorld.h"
 #include "BulletCollision/CollisionDispatch/btCollisionObject.h"
+#include "BulletCollision/CollisionDispatch/btRayLayerPenetration.h"
 
 ///Collision Shapes
 #include "BulletCollision/CollisionShapes/btBoxShape.h"

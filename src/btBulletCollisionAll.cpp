@@ -30,6 +30,7 @@
 #include "BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration.cpp"
 #include "BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm.cpp"
 #include "BulletCollision/CollisionDispatch/btCollisionWorld.cpp"
+#include "BulletCollision/CollisionDispatch/btRayLayerPenetration.cpp"
 #include "BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm.cpp"
 #include "BulletCollision/CollisionDispatch/btUnionFind.cpp"
 #include "BulletCollision/CollisionDispatch/btCollisionWorldImporter.cpp"
