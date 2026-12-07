@@ -9,6 +9,7 @@ SET(BulletCollision_SRCS
 	BroadphaseCollision/btDispatcher.cpp
 	BroadphaseCollision/btOverlappingPairCache.cpp
 	BroadphaseCollision/btQuantizedBvh.cpp
+	BroadphaseCollision/btSensorOverlapTracker.cpp
 	BroadphaseCollision/btSimpleBroadphase.cpp
 	CollisionDispatch/btActivatingCollisionAlgorithm.cpp
 	CollisionDispatch/btBoxBoxCollisionAlgorithm.cpp
@@ -116,6 +117,7 @@ SET(BroadphaseCollision_HDRS
 	BroadphaseCollision/btOverlappingPairCache.h
 	BroadphaseCollision/btOverlappingPairCallback.h
 	BroadphaseCollision/btQuantizedBvh.h
+	BroadphaseCollision/btSensorOverlapTracker.h
 	BroadphaseCollision/btSimpleBroadphase.h
 )
 SET(CollisionDispatch_HDRS

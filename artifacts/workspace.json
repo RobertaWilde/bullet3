@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid72964",
+  "B": "/home/dev/feedback/uid72964",
+  "sha": "9df3b91ce69a3d51bfc4903c0daa6f7c1f4f5615",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "bulletphysics",
+    "repo": "bullet3",
+    "sha": "9df3b91ce69a3d51bfc4903c0daa6f7c1f4f5615"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "bullet3",
+    "cloneUrl": "https://github.com/RobertaWilde/bullet3.git"
+  },
+  "at": "2026-12-07T15:57:59.536Z"
+}

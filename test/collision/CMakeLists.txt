@@ -36,6 +36,16 @@ ENDIF()
 
 ADD_TEST(Test_Collision_PASS Test_Collision)
 
+ADD_EXECUTABLE(Test_SensorOverlapEvents
+	SensorOverlapEventTest.cpp
+)
+
+# Order matters for static archives: BulletCollision references LinearMath
+# symbols, so LinearMath must appear after BulletCollision on the link line.
+TARGET_LINK_LIBRARIES(Test_SensorOverlapEvents BulletCollision LinearMath gtest)
+
+ADD_TEST(SensorOverlapEvents_PASS Test_SensorOverlapEvents)
+
 IF (INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
 			SET_TARGET_PROPERTIES(Test_Collision PROPERTIES  DEBUG_POSTFIX "_Debug")
 			SET_TARGET_PROPERTIES(Test_Collision PROPERTIES  MINSIZEREL_POSTFIX "_MinsizeRel")
