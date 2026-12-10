@@ -65,11 +65,15 @@ void btTriangleMesh::addIndex(int index)
 	{
 		m_32bitIndices.push_back(index);
 		m_indexedMeshes[0].m_triangleIndexBase = (unsigned char*)&m_32bitIndices[0];
+		m_indexedMeshes[0].m_indexBufferBytes =
+			static_cast<size_t>(m_32bitIndices.size()) * sizeof(unsigned int);
 	}
 	else
 	{
 		m_16bitIndices.push_back(index);
 		m_indexedMeshes[0].m_triangleIndexBase = (unsigned char*)&m_16bitIndices[0];
+		m_indexedMeshes[0].m_indexBufferBytes =
+			static_cast<size_t>(m_16bitIndices.size()) * sizeof(unsigned short int);
 	}
 }
 
@@ -100,6 +104,8 @@ int btTriangleMesh::findOrAddVertex(const btVector3& vertex, bool removeDuplicat
 		m_indexedMeshes[0].m_numVertices++;
 		m_4componentVertices.push_back(vertex);
 		m_indexedMeshes[0].m_vertexBase = (unsigned char*)&m_4componentVertices[0];
+		m_indexedMeshes[0].m_vertexBufferBytes =
+			static_cast<size_t>(m_4componentVertices.size()) * sizeof(btVector3);
 
 		return m_4componentVertices.size() - 1;
 	}
@@ -121,6 +127,8 @@ int btTriangleMesh::findOrAddVertex(const btVector3& vertex, bool removeDuplicat
 		m_3componentVertices.push_back(vertex.getZ());
 		m_indexedMeshes[0].m_numVertices++;
 		m_indexedMeshes[0].m_vertexBase = (unsigned char*)&m_3componentVertices[0];
+		m_indexedMeshes[0].m_vertexBufferBytes =
+			static_cast<size_t>(m_3componentVertices.size()) * sizeof(btScalar);
 		return (m_3componentVertices.size() / 3) - 1;
 	}
 }

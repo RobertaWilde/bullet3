@@ -60,6 +60,8 @@ SET(BulletCollision_SRCS
 	CollisionShapes/btMinkowskiSumShape.cpp
 	CollisionShapes/btMultimaterialTriangleMeshShape.cpp
 	CollisionShapes/btMultiSphereShape.cpp
+	CollisionShapes/btMeshCollisionValidator.cpp
+	CollisionShapes/btMeshCollisionBuildGuard.cpp
 	CollisionShapes/btOptimizedBvh.cpp
 	CollisionShapes/btPolyhedralConvexShape.cpp
 	CollisionShapes/btScaledBvhTriangleMeshShape.cpp
@@ -173,6 +175,8 @@ SET(CollisionShapes_HDRS
 	CollisionShapes/btMinkowskiSumShape.h
 	CollisionShapes/btMultimaterialTriangleMeshShape.h
 	CollisionShapes/btMultiSphereShape.h
+	CollisionShapes/btMeshCollisionValidator.h
+	CollisionShapes/btMeshCollisionBuildGuard.h
 	CollisionShapes/btOptimizedBvh.h
 	CollisionShapes/btPolyhedralConvexShape.h
 	CollisionShapes/btScaledBvhTriangleMeshShape.h

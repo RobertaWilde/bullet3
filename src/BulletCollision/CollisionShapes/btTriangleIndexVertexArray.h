@@ -45,6 +45,12 @@ btIndexedMesh
 	// mesh data in single precision..
 	PHY_ScalarType m_vertexType;
 
+	// Actual readable byte extents of the external index and vertex arrays.
+	// Zero means the bounds were not supplied; btMeshCollisionBuildGuard requires explicit
+	// bounds before it can guarantee that a truncated buffer is rejected without reading out of bounds.
+	size_t m_indexBufferBytes;
+	size_t m_vertexBufferBytes;
+
 	btIndexedMesh()
 		: m_indexType(PHY_INTEGER),
 #ifdef BT_USE_DOUBLE_PRECISION
@@ -53,6 +59,8 @@ btIndexedMesh
 		  m_vertexType(PHY_FLOAT)
 #endif  // BT_USE_DOUBLE_PRECISION
 	{
+		m_indexBufferBytes = 0;
+		m_vertexBufferBytes = 0;
 	}
 };
 

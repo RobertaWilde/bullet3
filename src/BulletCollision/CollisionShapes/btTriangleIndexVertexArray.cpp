@@ -27,6 +27,15 @@ btTriangleIndexVertexArray::btTriangleIndexVertexArray(int numTriangles, int* tr
 	mesh.m_vertexBase = (const unsigned char*)vertexBase;
 	mesh.m_vertexStride = vertexStride;
 
+	if (numTriangles >= 0 && triangleIndexStride > 0)
+	{
+		mesh.m_indexBufferBytes = static_cast<size_t>(numTriangles) * static_cast<size_t>(triangleIndexStride);
+	}
+	if (numVertices >= 0 && vertexStride > 0)
+	{
+		mesh.m_vertexBufferBytes = static_cast<size_t>(numVertices) * static_cast<size_t>(vertexStride);
+	}
+
 	addIndexedMesh(mesh);
 }
 
